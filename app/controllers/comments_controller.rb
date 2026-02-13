@@ -5,6 +5,10 @@ class CommentsController < ApplicationController
     @comment = Comment.new
     @query = params[:q].to_s.strip
     @comments = Comment.oldest_first.search(@query)
+
+    if turbo_frame_request?
+      render partial: "comments/results_frame", locals: { comments: @comments, query: @query }
+    end
   end
 
   def create
@@ -15,7 +19,7 @@ class CommentsController < ApplicationController
       if @comment.save
         @append_comment = Comment.search(@query).where(id: @comment.id).exists?
         format.turbo_stream
-        format.html { redirect_to comments_path(q: @query.presence), notice: "Created" }
+        format.html { redirect_to comments_path(q: @query.presence), notice: "Created", status: :see_other }
       else
         format.turbo_stream { render :create_error, status: :unprocessable_entity }
         format.html do
@@ -45,7 +49,7 @@ class CommentsController < ApplicationController
       if @comment.update(comment_params)
         @keep_comment_in_results = Comment.search(@query).where(id: @comment.id).exists?
         format.turbo_stream
-        format.html { redirect_to comments_path(q: @query.presence), notice: "Updated" }
+        format.html { redirect_to comments_path(q: @query.presence), notice: "Updated", status: :see_other }
       else
         format.turbo_stream { render :update_error, status: :unprocessable_entity }
         format.html { render :edit, status: :unprocessable_entity }
@@ -61,7 +65,7 @@ class CommentsController < ApplicationController
 
     respond_to do |format|
       format.turbo_stream
-      format.html { redirect_to comments_path(q: @query.presence), notice: "Deleted" }
+      format.html { redirect_to comments_path(q: @query.presence), notice: "Deleted", status: :see_other }
     end
   end
 

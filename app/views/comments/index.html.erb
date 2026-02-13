@@ -7,9 +7,7 @@
   <section class="comments-panel" data-controller="search" data-search-frame-id-value="comments_results">
     <%= render "search" %>
 
-    <%= turbo_frame_tag "comments_results" do %>
-      <%= render "results", comments: @comments, query: @query %>
-    <% end %>
+    <%= render "results_frame", comments: @comments, query: @query %>
   </section>
 
   <section class="comments-panel">

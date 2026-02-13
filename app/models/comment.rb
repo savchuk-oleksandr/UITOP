@@ -1,5 +1,5 @@
 class Comment < ApplicationRecord
-  scope :oldest_first, -> { order(created_at: :asc) }
+  scope :oldest_first, -> { order(:created_at, :id) }
   scope :search, lambda { |query|
     normalized_query = query.to_s.strip.downcase
     if normalized_query.blank?

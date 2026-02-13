@@ -72,6 +72,7 @@ RSpec.describe "Comments", type: :request do
       post comments_path,
            params: { q: "shakespeare", comment: { author: "William Shakespeare", content: "New" } }
 
+      expect(response).to have_http_status(:see_other)
       expect(response).to redirect_to(comments_path(q: "shakespeare"))
     end
   end
@@ -157,6 +158,7 @@ RSpec.describe "Comments", type: :request do
     it "preserves query in html redirect on success" do
       patch comment_path(comment), params: { q: "shakespeare", comment: { content: "New" } }
 
+      expect(response).to have_http_status(:see_other)
       expect(response).to redirect_to(comments_path(q: "shakespeare"))
     end
   end
@@ -187,6 +189,7 @@ RSpec.describe "Comments", type: :request do
     it "preserves query in html redirect on success" do
       delete comment_path(comment), params: { q: "shakespeare" }
 
+      expect(response).to have_http_status(:see_other)
       expect(response).to redirect_to(comments_path(q: "shakespeare"))
     end
   end
@@ -230,6 +233,14 @@ RSpec.describe "Comments", type: :request do
       expect(response.body).to include('minlength="15"')
       expect(response.body).to include('name="comment[content]"')
       expect(response.body).to include('maxlength="250"')
+    end
+
+    it "renders only results frame for turbo-frame search request" do
+      get comments_path, params: { q: "WILLIAM" }, headers: { "Turbo-Frame" => "comments_results" }
+
+      expect(response).to have_http_status(:ok)
+      expect(response.body).to include('turbo-frame id="comments_results"')
+      expect(response.body).not_to include('class="comments-page"')
     end
   end
 
