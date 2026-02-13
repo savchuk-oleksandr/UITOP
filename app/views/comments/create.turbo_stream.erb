@@ -1,0 +1,4 @@
+<% if @append_comment %>
+  <%= turbo_stream.append "comments_list", partial: "comments/comment", locals: { comment: @comment } %>
+<% end %>
+<%= turbo_stream.update "new_comment", partial: "comments/form", locals: { comment: Comment.new } %>

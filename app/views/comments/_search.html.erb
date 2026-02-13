@@ -1,0 +1,14 @@
+<div class="comments-search">
+  <%= form_with url: comments_path, method: :get,
+        class: "comments-search__form",
+        data: { search_target: "form", turbo_frame: "comments_results" } do |f| %>
+
+    <%= f.label :q, "Search", class: "form-label" %>
+    <%= f.text_field :q, value: @query,
+          class: "form-input",
+          autocomplete: "off",
+          data: { action: "input->search#onInput", search_target: "input" } %>
+  <% end %>
+
+  <div class="status-pill" data-search-target="loading" aria-live="polite" hidden>Searching…</div>
+</div>

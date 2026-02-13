@@ -1,0 +1,251 @@
+/*
+ * This is a manifest file that'll be compiled into application.css.
+ *
+ * With Propshaft, assets are served efficiently without preprocessing steps. You can still include
+ * application-wide styles in this file, but keep in mind that CSS precedence will follow the standard
+ * cascading order, meaning styles declared later in the document or manifest will override earlier ones,
+ * depending on specificity.
+ *
+ * Consider organizing styles into separate files for maintainability.
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", "Helvetica Neue", sans-serif;
+  line-height: 1.45;
+  background: linear-gradient(180deg, #f5f7fb 0%, #eef2f8 100%);
+  color: #111827;
+}
+
+.comments-page {
+  width: min(860px, 100% - 2rem);
+  margin: 2rem auto;
+}
+
+.comments-page__header h1 {
+  margin: 0 0 0.25rem;
+  font-size: 2rem;
+}
+
+.comments-page__header p {
+  margin: 0 0 1.25rem;
+  color: #4b5563;
+}
+
+.comments-panel {
+  background: #ffffff;
+  border: 1px solid #dbe3ef;
+  border-radius: 0.85rem;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.06);
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+.comments-search__form {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.status-pill {
+  display: inline-block;
+  margin-top: 0.6rem;
+  font-size: 0.88rem;
+  color: #0b63ce;
+}
+
+.status-pill[hidden],
+.empty-state[hidden] {
+  display: none;
+}
+
+.empty-state {
+  margin-bottom: 0.6rem;
+  padding: 0.65rem 0.8rem;
+  border-radius: 0.55rem;
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.comments-results #comments_list {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.comment-card {
+  margin: 0;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.75rem;
+  background: #fbfdff;
+}
+
+.comment-card__author {
+  display: block;
+  margin-bottom: 0.35rem;
+}
+
+.comment-card__content {
+  margin: 0 0 0.75rem;
+  color: #1f2937;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.comment-card__actions {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.comment-form {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.form-actions {
+  display: flex;
+  gap: 0.55rem;
+  align-items: center;
+}
+
+.form-field {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.form-label {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #374151;
+}
+
+.form-input {
+  width: 100%;
+  border: 1px solid #c7d2e0;
+  border-radius: 0.55rem;
+  padding: 0.58rem 0.66rem;
+  font: inherit;
+  color: #111827;
+  background: #ffffff;
+}
+
+.form-input:focus {
+  border-color: #2563eb;
+  outline: 3px solid rgba(37, 99, 235, 0.18);
+  outline-offset: 0;
+}
+
+.form-textarea {
+  min-height: 6rem;
+  resize: vertical;
+}
+
+.field-hint {
+  font-size: 0.86rem;
+  color: #6b7280;
+}
+
+.form-errors {
+  padding: 0.6rem 0.7rem;
+  border: 1px solid #fecaca;
+  border-radius: 0.55rem;
+  background: #fef2f2;
+  color: #991b1b;
+  display: grid;
+  gap: 0.2rem;
+  font-size: 0.9rem;
+}
+
+turbo-frame .field_with_errors input,
+turbo-frame .field_with_errors textarea {
+  border-color: #dc2626;
+}
+
+.edit-title {
+  margin: 0 0 0.8rem;
+  font-size: 1.15rem;
+}
+
+button,
+input[type="submit"] {
+  border: 1px solid #0b63ce;
+  border-radius: 0.5rem;
+  background-color: #0b63ce;
+  color: #ffffff;
+  cursor: pointer;
+  opacity: 1;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 0.48rem 0.78rem;
+  transition: background-color 120ms ease-in-out, opacity 120ms ease-in-out, border-color 120ms ease-in-out;
+}
+
+button:disabled,
+input[type="submit"]:disabled {
+  background-color: #6b7280;
+  color: #ffffff;
+  cursor: not-allowed;
+  opacity: 0.72;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
+  padding: 0.48rem 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.btn--ghost {
+  border-color: #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
+}
+
+.btn--ghost:hover {
+  background: #f8fafc;
+}
+
+.btn--danger {
+  border-color: #dc2626;
+  background: #dc2626;
+  color: #ffffff;
+}
+
+.btn--danger:hover {
+  background: #b91c1c;
+}
+
+.inline-form {
+  margin: 0;
+}
+
+button:focus,
+button:focus-visible,
+input[type="submit"]:focus,
+input[type="submit"]:focus-visible,
+.btn:focus,
+.btn:focus-visible {
+  outline: 3px solid #111111;
+  outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .comments-page {
+    width: calc(100% - 1rem);
+    margin: 1rem auto;
+  }
+
+  .comments-panel {
+    padding: 0.8rem;
+  }
+}

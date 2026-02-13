@@ -1,0 +1,7 @@
+<div class="empty-state" data-search-target="empty" aria-live="polite" hidden>No results</div>
+
+<div class="comments-results" data-search-current-query="<%= query.to_s.strip %>">
+  <div id="comments_list">
+    <%= render "list", comments: comments %>
+  </div>
+</div>

@@ -1,0 +1,28 @@
+<% if comment.errors.any? %>
+  <div class="form-errors" aria-live="polite">
+    <% comment.errors.full_messages.each do |msg| %>
+      <div><%= msg %></div>
+    <% end %>
+  </div>
+<% end %>
+
+<div class="form-field">
+  <%= f.label :author, class: "form-label" %>
+  <%= f.text_field :author,
+        required: true,
+        minlength: 15,
+        class: "form-input",
+        data: { comment_form_target: "author", action: "input->comment-form#validate" } %>
+</div>
+
+<div class="form-field">
+  <%= f.label :content, class: "form-label" %>
+  <%= f.text_area :content,
+        required: true,
+        maxlength: 250,
+        class: "form-input form-textarea",
+        data: { comment_form_target: "content",
+                action: "input->comment-form#onContentInput input->comment-form#validate" } %>
+
+  <div class="field-hint" data-comment-form-target="counter">0/250</div>
+</div>

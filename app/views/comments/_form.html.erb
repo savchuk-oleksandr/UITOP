@@ -1,0 +1,14 @@
+<div
+  class="comment-form-wrap"
+  data-controller="comment-form"
+  data-comment-form-max-value="250"
+  data-comment-form-min-author-value="15"
+>
+  <%= form_with model: comment, url: comments_path, html: { class: "comment-form" } do |f| %>
+    <%= hidden_field_tag :q, params[:q].to_s, data: { comment_form_target: "query" } %>
+
+    <%= render "form_fields", f: f, comment: comment %>
+
+    <%= f.submit "Create", class: "btn", data: { comment_form_target: "submit" } %>
+  <% end %>
+</div>

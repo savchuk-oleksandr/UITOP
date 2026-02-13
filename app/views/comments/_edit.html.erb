@@ -1,0 +1,21 @@
+<%= turbo_frame_tag dom_id(comment), data: { comment_item: true } do %>
+  <h1 class="edit-title">Edit Comment</h1>
+
+  <div
+    class="comment-form-wrap"
+    data-controller="comment-form"
+    data-comment-form-max-value="250"
+    data-comment-form-min-author-value="15"
+  >
+    <%= form_with model: comment, html: { class: "comment-form" } do |f| %>
+      <%= hidden_field_tag :q, params[:q].to_s, data: { comment_form_target: "query" } %>
+
+      <%= render "form_fields", f: f, comment: comment %>
+
+      <div class="form-actions">
+        <%= f.submit "Save", class: "btn", data: { comment_form_target: "submit" } %>
+        <%= link_to "Cancel", comment_path(comment, q: params[:q]), class: "btn btn--ghost" %>
+      </div>
+    <% end %>
+  </div>
+<% end %>

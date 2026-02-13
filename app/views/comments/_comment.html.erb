@@ -1,0 +1,11 @@
+<%= turbo_frame_tag dom_id(comment), data: { comment_item: true } do %>
+  <article class="comment-card">
+    <strong class="comment-card__author"><%= comment.author %></strong>
+    <p class="comment-card__content"><%= comment.content %></p>
+
+    <div class="comment-card__actions">
+      <%= link_to "Edit", edit_comment_path(comment, q: params[:q]), class: "btn btn--ghost" %>
+      <%= button_to "Delete", comment_path(comment, q: params[:q]), method: :delete, class: "btn btn--danger", form: { class: "inline-form" } %>
+    </div>
+  </article>
+<% end %>

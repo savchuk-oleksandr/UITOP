@@ -1,0 +1,5 @@
+<% if @keep_comment_in_results %>
+  <%= turbo_stream.replace dom_id(@comment), partial: "comments/comment", locals: { comment: @comment } %>
+<% else %>
+  <%= turbo_stream.remove dom_id(@comment) %>
+<% end %>

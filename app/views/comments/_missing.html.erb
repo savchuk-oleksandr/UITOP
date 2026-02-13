@@ -1,0 +1,6 @@
+<%= turbo_frame_tag dom_id do %>
+  <article class="comment-card">
+    <p class="comment-card__content">This comment no longer exists.</p>
+    <%= link_to "Back to comments", comments_path, class: "btn btn--ghost", data: { turbo_frame: "_top" } %>
+  </article>
+<% end %>
