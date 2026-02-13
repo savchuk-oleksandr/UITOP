@@ -1,0 +1,67 @@
+# Bundler
+/.bundle
+/vendor/bundle
+
+# Logs
+/log/*
+!/log/.keep
+
+# Temp files
+/tmp/*
+!/tmp/.keep
+
+# PID files
+/tmp/pids/*
+!/tmp/pids/.keep
+
+# Storage (ActiveStorage)
+/storage/*
+!/storage/.keep
+
+# SQLite
+/db/*.sqlite3
+/db/*.sqlite3-journal
+
+# Master key
+/config/master.key
+
+# Environment variables
+/.env
+/.env.*
+
+# Node
+/node_modules
+/yarn-error.log
+
+# Build artifacts
+/public/assets
+/public/packs
+/public/packs-test
+/public/system
+
+# Byebug / debug
+.byebug_history
+
+# VSCode
+.vscode/*
+!.vscode/settings.json
+
+# macOS
+.DS_Store
+
+# Ruby
+*.gem
+*.rbc
+.ruby-version
+
+# Coverage
+/coverage
+
+# RSpec status
+.rspec_status
+
+# RuboCop cache
+.rubocop_cache
+
+# Solargraph / LSP
+.solargraph.yml
