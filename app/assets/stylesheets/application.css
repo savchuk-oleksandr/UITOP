@@ -23,6 +23,22 @@ body {
   color: #111827;
 }
 
+.flash {
+  width: min(860px, 100% - 2rem);
+  margin: 1rem auto 0;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid #bfdbfe;
+  border-radius: 0.55rem;
+  background: #eff6ff;
+  color: #1e3a8a;
+}
+
+.flash--alert {
+  border-color: #fecaca;
+  background: #fef2f2;
+  color: #991b1b;
+}
+
 .comments-page {
   width: min(860px, 100% - 2rem);
   margin: 2rem auto;
